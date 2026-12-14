@@ -1,0 +1,36 @@
+
+module bit32_alu_tb;
+
+reg [31:0] a,b;
+reg [2:0] s;
+wire [31:0] y;
+
+integer i;
+
+bit32_alu dut(
+    .s(s),
+    .a(a),
+    .b(b),
+    .y(y)
+);
+
+initial begin
+
+    a = 32'd25;
+    b = 32'd10;
+
+    for(i = 0; i < 8; i = i + 1) begin
+
+        s = i;
+        #10;
+
+        $display("S = %b | A = %d | B = %d | Y = %d",
+                  s, a, b, y);
+
+    end
+
+    $finish;
+
+end
+
+endmodule
